@@ -40,10 +40,8 @@ if st.button("Generar recomendaciones"):
     recomendaciones, cluster_usuario, usuarios_similares = recomendar_cursos(usuario_objetivo, top_n=5)
 
     # Mostrar los usuarios del mismo cluster con mayor similitud
-    st.subheader("Usuarios más similares")
-    st.dataframe(usuarios_similares.reset_index().rename(columns={"index": "usuario_id", usuario_objetivo: "similitud"}))
-
-    # Mostrar los cursos recomendados
+    st.subheader("Usuarios más similares")  
+    st.dataframe(usuarios_similares)
     st.subheader("Cursos recomendados")
     if recomendaciones.empty:
         st.warning("No se han encontrado recomendaciones para este usuario.")

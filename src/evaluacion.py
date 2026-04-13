@@ -6,7 +6,12 @@
 # =============================================================================
 
 import pandas as pd
-from src.recomendador import recomendar_cursos
+
+# Import que funciona tanto como módulo como ejecución directa
+try:
+    from .recomendador import recomendar_cursos
+except ImportError:
+    from recomendador import recomendar_cursos
 
 
 def precision_at_k(usuario_id, curso_relevante, recomendaciones_df, k=5):
@@ -36,17 +41,23 @@ def evaluar_precision_global(k=5):
     usuarios = interacciones_relevantes["usuario_id"].unique()
 
     for usuario_id in usuarios:
-        # Obtener cursos relevantes del usuario
-        cursos_usuario = interacciones_relevantes[
-            interacciones_relevantes["usuario_id"] == usuario_id
+        # Obtener todos los cursos visitados por el usuario
+        cursos_visitados = interacciones[
+            interacciones["usuario_id"] == usuario_id
         ]["curso_id"].tolist()
 
-        # Saltar usuario si no tiene cursos relevantes
-        if len(cursos_usuario) == 0:
+        # Obtener cursos relevantes que NO han sido visitados
+        cursos_relevantes_no_visitados = interacciones_relevantes[
+            (interacciones_relevantes["usuario_id"] != usuario_id) &
+            (~interacciones_relevantes["curso_id"].isin(cursos_visitados))
+        ]["curso_id"].unique().tolist()
+
+        # Saltar usuario si no hay cursos relevantes no visitados
+        if len(cursos_relevantes_no_visitados) == 0:
             continue
 
-        # Usar el primer curso relevante como referencia
-        curso_relevante = cursos_usuario[0]
+        # Usar el primer curso relevante no visitado como referencia
+        curso_relevante = cursos_relevantes_no_visitados[0]
 
         try:
             # Generar recomendaciones para el usuario
