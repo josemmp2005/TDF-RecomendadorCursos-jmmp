@@ -1,0 +1,13 @@
+curso_id,titulo,categoria,nivel_curso,duracion_horas
+C001,Python basico,programacion,principiante,20
+C002,Java orientado a objetos,programacion,intermedio,30
+C003,SQL para analisis de datos,datos,principiante,18
+C004,Estadistica aplicada,datos,intermedio,22
+C005,Machine Learning inicial,datos,intermedio,28
+C006,Deep Learning fundamentos,datos,avanzado,35
+C007,Marketing digital,marketing,principiante,16
+C008,Analitica web y SEO,marketing,intermedio,20
+C009,Diseño UX/UI,diseno,principiante,24
+C010,Figma para prototipado,diseno,intermedio,18
+C011,Visualizacion de datos con Python,datos,intermedio,26
+C012,APIs con FastAPI,programacion,avanzado,25
